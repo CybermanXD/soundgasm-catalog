@@ -1,0 +1,16 @@
+{
+  "name": "soundgasm-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auto-scraped soundgasm catalog served via Cloudflare Pages",
+  "scripts": {
+    "scrape": "node scripts/scrape-profiles.js",
+    "build:hot": "node scripts/build-hot.js",
+    "build:new": "node scripts/build-new.js",
+    "validate": "node scripts/validate-creator.js",
+    "build": "npm run scrape && npm run build:hot && npm run build:new"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

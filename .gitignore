@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+
+# Keep the known-urls tracking file in the repo (needed across builds)
+# but ignore local dev artifacts
+.env
