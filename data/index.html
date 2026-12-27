@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soundgasm Catalog</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#121212;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+h1{font-size:2.5rem;margin-bottom:8px;background:linear-gradient(135deg,#1ed760,#1db954);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{color:#a7a7a7;font-size:1.1rem;margin-bottom:32px;max-width:500px}
+.card{background:#1d1d1d;border-radius:16px;padding:32px;max-width:600px;width:100%;margin-bottom:24px}
+.card h2{font-size:1.3rem;margin-bottom:16px;color:#1ed760}
+.endpoints{text-align:left;list-style:none;padding:0}
+.endpoints li{padding:10px 0;border-bottom:1px solid #2a2a2a;display:flex;justify-content:space-between;align-items:center}
+.endpoints li:last-child{border:0}
+.endpoints a{color:#1ed760;text-decoration:none;font-family:monospace;font-size:.9rem}
+.endpoints a:hover{text-decoration:underline}
+.endpoints .desc{color:#a7a7a7;font-size:.85rem}
+.badge{display:inline-block;background:#1ed760;color:#000;border-radius:20px;padding:4px 12px;font-size:.75rem;font-weight:700}
+.links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.links a{color:#fff;background:#2a2a2a;padding:10px 20px;border-radius:24px;text-decoration:none;font-weight:600;font-size:.9rem;transition:background .2s}
+.links a:hover{background:#333}
+.icon{font-size:4rem;margin-bottom:16px}
+footer{color:#555;font-size:.8rem;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="icon">🎧</div>
+<h1>Soundgasm Catalog</h1>
+<p class="sub">Auto-scraped content catalog for the <strong>Soundgasm Player</strong> app. Updated daily via GitHub Actions, served globally via Cloudflare Pages.</p>
+
+<div class="card">
+<h2>📡 API Endpoints</h2>
+<ul class="endpoints">
+<li>
+<div><a href="/creators.json">/creators.json</a><div class="desc">All tracked creators</div></div>
+<span class="badge">Daily</span>
+</li>
+<li>
+<div><a href="/featured.json">/featured.json</a><div class="desc">Editorially curated tracks</div></div>
+<span class="badge">Manual</span>
+</li>
+<li>
+<div><a href="/hot.json">/hot.json</a><div class="desc">Top tracks from active creators</div></div>
+<span class="badge">Daily</span>
+</li>
+<li>
+<div><a href="/new.json">/new.json</a><div class="desc">Recently discovered tracks</div></div>
+<span class="badge">Daily</span>
+</li>
+<li>
+<div><a href="/additions.json">/additions.json</a><div class="desc">User-submitted creators</div></div>
+<span class="badge">On-demand</span>
+</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🔧 How It Works</h2>
+<p style="color:#a7a7a7;line-height:1.6;text-align:left">
+GitHub Actions runs a daily scraper at 4 AM UTC, fetching creator profiles from soundgasm.net. It builds curated JSON lists and commits them to the repo. Cloudflare Pages auto-deploys the <code>data/</code> folder, making the JSON available globally with CDN caching.
+</p>
+</div>
+
+<div class="links">
+<a href="https://github.com/CybermanXD/soundgasm-catalog">📦 GitHub Repo</a>
+<a href="https://github.com/CybermanXD/soundgasm-player">📱 Soundgasm Player</a>
+</div>
+
+<footer>Soundgasm Catalog · Powered by GitHub Actions + Cloudflare Pages</footer>
+</body>
+</html>
